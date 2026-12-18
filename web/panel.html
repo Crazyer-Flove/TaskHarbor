@@ -90,6 +90,7 @@
           ><button id="clearFilters">显示全部</button>
         </div>
         <div id="matrix" class="matrix" aria-label="四象限任务看板"></div>
+        <div id="regularList" class="regular-list" aria-label="普通待办清单" hidden></div>
         <details id="completed" class="completed">
           <summary id="completedSummary">已完成 0</summary>
           <div id="completedList"></div>
@@ -228,6 +229,14 @@
         <button id="settingsClose">保存并返回</button>
       </header>
       <div class="layer-body settings-grid">
+        <fieldset>
+          <legend>任务视图</legend>
+          <label>工作模式<select id="settingTaskMode">
+            <option value="quadrant">四象限模式 · 按重要与紧急分类</option>
+            <option value="standard">普通待办 · 统一清单</option>
+          </select></label>
+          <p class="help">切换只影响任务的展示与新建表单；已有任务分类会保留，随时可以切回四象限模式。</p>
+        </fieldset>
         <fieldset>
           <legend>窗口与提醒</legend>
           <label

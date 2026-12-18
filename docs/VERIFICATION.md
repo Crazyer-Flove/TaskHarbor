@@ -1,5 +1,11 @@
 # Verification — TaskHarbor
 
+## 3.0.4 — 2026-12-18 (Asia/Shanghai)
+
+- Added a saved Settings choice between a unified standard todo list and the four-quadrant board; task records remain shared between modes.
+- Local JavaScript parse check, source allowlist audit and version 3.0.4 executable self-test passed. The isolated regression suite is run by the Windows GitHub workflow after the source push.
+- Self-test reports `uiVerified: false`; actual desktop rendering, mode switching and DPI behavior still require manual acceptance.
+
 ## 3.0.3 — 2026-10-29 (Asia/Shanghai)
 
 - The idle handle uses the selected monitor's top-right working-area anchor with a DPI-scaled 24 logical-pixel inset, clamped for small screens. The expanded panel uses the same anchor.

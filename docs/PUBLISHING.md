@@ -2,7 +2,7 @@
 
 The upstream public repository is [Crazyer-Flove/TaskHarbor](https://github.com/Crazyer-Flove/TaskHarbor), licensed under MIT. Source, documentation and first-party assets are tracked; personal task data, configuration, build caches and executables are excluded. Fork or clone upstream for normal development. The following steps are for publishing a separate copy from a source archive.
 
-1. Extract `TaskHarbor-3.0.3-source.zip` into a new folder.
+1. Extract the versioned `TaskHarbor-3.0.4-source.zip` into a new folder (or substitute the release you are preparing).
 2. Read `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` and `docs/VERIFICATION.md`.
 3. Build and test. Manually verify the desktop UI before calling a public release stable.
 4. Create an empty repository on your GitHub account (for example `TaskHarbor`). Do not initialize a second README remotely when you already have local files.

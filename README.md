@@ -10,7 +10,7 @@
 
 TaskHarbor brings an Eisenhower matrix, day/week/month planning and quick desktop capture into one personal workspace. Keep important work visible, collect small tasks without losing context, and give a task a deadline only when it actually has one.
 
-**Current version: 3.0.3. The application interface is Simplified Chinese.** This English README documents the same application; an English interface is not currently implemented. Core task management works locally without an account or AI configuration.
+**Current version: 3.0.4. The application interface is Simplified Chinese.** This English README documents the same application; an English interface is not currently implemented. Core task management works locally without an account or AI configuration.
 
 ![TaskHarbor workbench illustration with four priority quadrants, planning filters and quick entry](docs/images/overview-en.png)
 
@@ -39,7 +39,7 @@ Designed for individual work, study plans and everyday task capture on a Windows
 | --- | --- |
 | Priorities | Four importance/urgency quadrants, drag-to-reclassify and an editor alternative to dragging |
 | Planning | Day, week and month plans, a separate optional deadline, today/week/month/all filters |
-| Views | Matrix and list views, search, expandable statistics and completion trends |
+| Views | Choose the four-quadrant board or a unified standard todo list in Settings; also includes quadrant list layout, search and completion trends |
 | Task details | A side editor, up to 50 subtasks per task, optional reminders and recurrence |
 | Bulk actions | Complete selected tasks, schedule them for today or move them to the recycle bin |
 | Recovery | Undo, recoverable deletion, import snapshots, failed-save rollback and retry |
@@ -73,9 +73,9 @@ The embedded WebView2 **SDK** wrappers do not replace the installed **Runtime**.
 ### Download a Windows build
 
 1. Open [GitHub Releases](https://github.com/Crazyer-Flove/TaskHarbor/releases).
-2. Choose the version you want. The recommended download is `TaskHarbor-3.0.3-windows-x64.zip`, which includes the executable, documentation and license notices.
+2. Choose the version you want. The recommended download is `TaskHarbor-3.0.4-windows-x64.zip`, which includes the executable, documentation and license notices.
 3. Extract the ZIP and run `TaskHarbor.exe`. Use the top-right edge handle, tray or registered capture shortcut to open the panel.
-4. Alternatively, download the standalone [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.3/TaskHarbor.exe) and keep the accompanying WebView2 license and third-party notices from the same Release.
+4. Alternatively, download the standalone [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.4/TaskHarbor.exe) and keep the accompanying WebView2 license and third-party notices from the same Release.
 5. Check file integrity against the Release's `SHA256SUMS.txt` if needed.
 
 Release assets are public downloads. Source archives and a version manifest are also attached. [Windows CI artifacts](https://github.com/Crazyer-Flove/TaskHarbor/actions/workflows/ci.yml) remain available for development builds; the CI workflow itself does not publish Releases automatically.
@@ -86,12 +86,14 @@ Exit the previous DeskTodo application before the first normal launch so both ap
 
 1. Open the workbench from the edge handle or tray.
 2. Type a short action in the bottom input, such as “Prepare quarterly review”.
-3. Select **本日 / 本周 / 本月** (day/week/month) and the priority quadrant.
+3. Select **本日 / 本周 / 本月** (day/week/month) and the priority quadrant (the quadrant control is hidden in standard todo mode).
 4. Expand **截止时间 · 可选** only if a deadline is needed, then press **Enter** or click Add.
 5. Click the task title to open its side editor. Add subtasks, adjust its plan or enable a reminder, then save.
 6. Complete the task when finished. Use undo for a mistaken action or the recycle bin to restore a deleted task.
 
 The top filter and bottom new-task plan are separate controls. If a new task does not match the current filter, use the notice's “查看” action to view it instead of adding a duplicate.
+
+Choose **Four-quadrant** or **Standard todo** under **Settings → Task view**. Standard todo presents the unfinished tasks in the selected planning scope as one list. Both modes share the same tasks, search, completion and editing actions. Switching modes preserves each task's quadrant assignment so it is available again when you return to the board.
 
 ## Planning and deadlines
 
@@ -221,8 +223,8 @@ For a build only, double-click `Build.cmd`. The first restore downloads pinned *
 | --- | --- |
 | `TaskHarbor.exe` | Windows x64 app with embedded UI and SDK wrappers |
 | `release.json` | Version, platform, size, SDK version and executable SHA-256 |
-| `TaskHarbor-3.0.3-windows-x64.zip` | Executable, manifest, documentation and notices |
-| `TaskHarbor-3.0.3-source.zip` | Allowlisted source, documentation, assets and GitHub templates |
+| `TaskHarbor-3.0.4-windows-x64.zip` | Executable, manifest, documentation and notices |
+| `TaskHarbor-3.0.4-source.zip` | Allowlisted source, documentation, assets and GitHub templates |
 | `SHA256SUMS.txt` | Checksums for the executable and both ZIPs |
 
 The source archive excludes personal data, configuration, restored dependencies and runtime profiles. The source ZIP is generated locally; current CI uploads the Windows ZIP and checksums.

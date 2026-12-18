@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.4 — 2026-12-18
+
+- Added a persistent setting to choose between the four-quadrant board and a unified standard todo list.
+- Kept existing task quadrant assignments when switching modes; the standard list reuses planning filters, completion, editing, search, bulk actions and completed tasks.
+- Hid the quadrant selector while adding tasks in standard mode to keep quick capture focused.
+- Added the mode choice to the Chinese user guide and release documentation.
+
 ## 3.0.3 — 2026-10-29
 
 - Keep the idle handle near the top-right of the selected monitor, with a 24 logical-pixel right inset; previous horizontal positions no longer move it away from that corner.

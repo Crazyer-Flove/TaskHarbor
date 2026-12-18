@@ -149,7 +149,7 @@
       return {
         tasks: JSON.stringify(previewTasks),
         cfg: JSON.stringify(previewCfg),
-        version: "3.0.3 preview",
+        version: "3.0.4 preview",
         dataPath: "浏览器演示数据（与桌面数据隔离）",
         demo: true,
         hotkey: false,
@@ -333,7 +333,7 @@
       '" data-id="' +
       esc(t.id) +
       '" draggable="' +
-      (!t.done && !S.bulk) +
+      (!t.done && !S.bulk && S.cfg.taskMode !== "standard") +
       '">' +
       (S.bulk && !t.done
         ? '<label class="complete-control"><input data-action="select" type="checkbox" aria-label="选择 ' +
@@ -445,6 +445,17 @@
         "</div></section>"
       );
     }).join("");
+    $("regularList").innerHTML = open.length
+      ? open.map(taskHtml).join("")
+      : '<div class="regular-empty">' +
+        (S.query ? "没有匹配的任务" : "当前范围没有待办任务") +
+        '<span>添加一件新任务，或切换计划范围查看其他任务。</span></div>';
+    var standardMode = S.cfg.taskMode === "standard";
+    $("workspace").classList.toggle("standard-view", standardMode);
+    $("regularList").hidden = !standardMode;
+    $("matrix").hidden = standardMode;
+    $("viewToggle").hidden = standardMode;
+    $("newQuadrant").closest("label").hidden = standardMode;
     $("completedSummary").textContent = "已完成 " + done.length;
     $("completedList").innerHTML =
       done
@@ -1118,6 +1129,7 @@
   };
   function fillSettings() {
     var c = S.cfg;
+    $("settingTaskMode").value = c.taskMode === "standard" ? "standard" : "quadrant";
     $("settingIdle").value = String(c.idleDelay == null ? 1000 : c.idleDelay);
     $("settingTop").checked = c.topmost !== false;
     $("settingAuto").checked = !!c.autoStart;
@@ -1138,7 +1150,7 @@
     $("settingCustomPrompt").checked = !!c.customPrompt;
     $("settingPrompt").value = c.prompt || "";
     $("dataPath").textContent = c.dataPath || "";
-    $("version").textContent = "TaskHarbor " + (c.version || "3.0.3");
+    $("version").textContent = "TaskHarbor " + (c.version || "3.0.4");
     $("hotkeyStatus").textContent = c.hotkey
       ? "全局快捷键 Ctrl + Shift + T"
       : "全局快捷键 Ctrl + Shift + T 暂不可用，可从托盘打开";
@@ -1163,6 +1175,7 @@
     var old = M.clone(S.cfg),
       c = M.clone(S.cfg);
     Object.assign(c, {
+      taskMode: $("settingTaskMode").value === "standard" ? "standard" : "quadrant",
       idleDelay: +$("settingIdle").value,
       topmost: $("settingTop").checked,
       remindersEnabled: $("settingReminders").checked,
@@ -1576,6 +1589,7 @@
       S.scope = ["day", "week", "month", "all"].includes(S.cfg.scope)
         ? S.cfg.scope
         : "day";
+      S.cfg.taskMode = S.cfg.taskMode === "standard" ? "standard" : "quadrant";
       S.list = !!S.cfg.listView;
       S.cfg.newPeriod = M.periods.includes(S.cfg.newPeriod)
         ? S.cfg.newPeriod

@@ -413,6 +413,43 @@ a {
   flex: 1 0 260px;
   min-height: 260px;
 }
+.regular-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 180px;
+  overflow: auto;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #c8d0bf transparent;
+}
+.regular-list .task {
+  align-items: center;
+  min-height: 64px;
+  padding: 11px 8px;
+}
+.regular-empty {
+  display: flex;
+  flex: 1;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.regular-empty span {
+  font-size: 11px;
+}
+.regular-list[hidden],
+.matrix[hidden] {
+  display: none;
+}
 .quadrant {
   --q: #a94036;
   --tint: #fcf2ef;

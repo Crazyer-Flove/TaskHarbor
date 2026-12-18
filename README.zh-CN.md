@@ -8,9 +8,9 @@
 
 [English](README.md) · [下载与运行](#下载与运行) · [使用说明](docs/USER_GUIDE.md) · [反馈问题](https://github.com/Crazyer-Flove/TaskHarbor/issues/new/choose)
 
-TaskHarbor 是一款面向个人的 Windows 桌面任务工具，将四象限、日／周／月计划和桌面快速录入放进同一个工作空间。把重要的事留在眼前，随手记录临时任务，只为确实有期限的任务设置截止时间。
+TaskHarbor 是一款面向个人的 Windows 桌面任务工具，可选择四象限或普通待办模式，并将日／周／月计划和桌面快速录入放进同一个工作空间。把重要的事留在眼前，随手记录临时任务，只为确实有期限的任务设置截止时间。
 
-**当前版本：3.0.3；应用操作界面为简体中文。** 英文 README 是同一款应用的英文说明，不代表已经提供英文操作界面。基础任务管理无需注册账号，也无需配置 AI。
+**当前版本：3.0.4；应用操作界面为简体中文。** 英文 README 是同一款应用的英文说明，不代表已经提供英文操作界面。基础任务管理无需注册账号，也无需配置 AI。
 
 ![TaskHarbor 工作台布局示意：四象限、计划筛选、底部录入和桌面工作流程](docs/images/overview-zh-CN.png)
 
@@ -39,7 +39,7 @@ TaskHarbor 是一款面向个人的 Windows 桌面任务工具，将四象限、
 | --- | --- |
 | 优先级 | 四个重要／紧急象限；支持拖动归类，也可在编辑器中修改 |
 | 计划安排 | 本日、本周、本月计划；独立的可选截止时间；今天／本周／本月／全部筛选 |
-| 查看方式 | 四象限看板、列表、搜索、可展开统计与完成趋势 |
+| 查看方式 | 可在设置中选择四象限或普通待办模式；另有象限列表布局、搜索、统计与完成趋势 |
 | 任务详情 | 侧边编辑、每项最多 50 个子任务、可选提醒和重复规则 |
 | 批量处理 | 批量完成、安排今天、移入回收站 |
 | 操作恢复 | 撤销、回收站、导入前备份、保存失败回滚与重试 |
@@ -73,9 +73,9 @@ EXE 内嵌的 WebView2 **SDK** 组件不能代替系统中的 **Runtime**。当�
 ### 下载 Windows 构建产物
 
 1. 打开 [GitHub Releases 下载页](https://github.com/Crazyer-Flove/TaskHarbor/releases)。
-2. 选择版本，推荐下载 `TaskHarbor-3.0.3-windows-x64.zip`，包含 EXE、文档和许可说明。
+2. 选择版本，推荐下载 `TaskHarbor-3.0.4-windows-x64.zip`，包含 EXE、文档和许可说明。
 3. 解压后运行 `TaskHarbor.exe`，通过屏幕右上方把手、托盘或快捷键打开工作区。
-4. 也可直接下载 [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.3/TaskHarbor.exe)，并保留同一 Release 提供的 WebView2 许可与第三方说明。
+4. 也可直接下载 [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.4/TaskHarbor.exe)，并保留同一 Release 提供的 WebView2 许可与第三方说明。
 5. 如需校验文件完整性，可对照 Release 中的 `SHA256SUMS.txt`。
 
 Release 附件提供公开下载，并附带源码压缩包和版本清单。[Windows CI 产物](https://github.com/Crazyer-Flove/TaskHarbor/actions/workflows/ci.yml)继续用于开发构建；CI 工作流自身不自动发布 Release。
@@ -86,7 +86,7 @@ Release 附件提供公开下载，并附带源码压缩包和版本清单。[Wi
 
 1. 通过屏幕边缘把手或托盘打开工作台。
 2. 在底部输入明确的行动，例如“准备季度复盘”。
-3. 选择 **本日／本周／本月** 和归属象限。
+3. 选择 **本日／本周／本月** 和归属象限（普通待办模式不显示象限选项）。
 4. 确实有期限时再展开 **截止时间 · 可选**，然后按 **Enter** 或点击添加。
 5. 点击任务标题打开侧边编辑，添加子任务、调整计划或启用提醒，完成后保存。
 6. 完成后勾选任务。误操作可以撤销；删除项可从回收站恢复。
@@ -98,6 +98,8 @@ Release 附件提供公开下载，并附带源码压缩包和版本清单。[Wi
 ![计划与截止时间说明：任务归入本周计划，并独立选择周五 15 点截止；创建顺序为录入、象限、计划与可选期限](docs/images/planning-zh-CN.png)
 
 *功能说明图，并非应用截图；示例均为虚构内容。*
+
+工作模式可随时在 **设置 → 任务视图** 切换。普通待办将筛选范围内未完成的任务集中列出；两种模式共用任务、计划范围、搜索、完成状态与已完成列表。切换不会改写象限归属。
 
 **计划回答“打算什么时候推进”，截止时间回答“最晚什么时候完成”。** 修改计划不会覆盖已有截止时间。没有截止时间的任务，不会仅因一周或一个月结束就自动逾期。
 
@@ -223,8 +225,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1
 | --- | --- |
 | `TaskHarbor.exe` | 内嵌 UI 与 SDK 组件的 Windows x64 程序 |
 | `release.json` | 版本、平台、体积、SDK 版本和 EXE 的 SHA-256 |
-| `TaskHarbor-3.0.3-windows-x64.zip` | EXE、清单、文档与许可 |
-| `TaskHarbor-3.0.3-source.zip` | 白名单内的源码、文档、资源和 GitHub 模板 |
+| `TaskHarbor-3.0.4-windows-x64.zip` | EXE、清单、文档与许可 |
+| `TaskHarbor-3.0.4-source.zip` | 白名单内的源码、文档、资源和 GitHub 模板 |
 | `SHA256SUMS.txt` | EXE 与两个 ZIP 的校验值 |
 
 源码包排除个人任务、配置、已恢复的依赖和运行缓存。源码 ZIP 可在本地生成；当前 CI Artifact 上传 Windows ZIP 与校验值。
