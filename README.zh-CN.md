@@ -10,7 +10,7 @@
 
 TaskHarbor 是一款面向个人的 Windows 桌面任务工具，可选择四象限或普通待办模式，并将日／周／月计划和桌面快速录入放进同一个工作空间。把重要的事留在眼前，随手记录临时任务，只为确实有期限的任务设置截止时间。
 
-**当前版本：3.0.4；应用操作界面为简体中文。** 英文 README 是同一款应用的英文说明，不代表已经提供英文操作界面。基础任务管理无需注册账号，也无需配置 AI。
+**当前版本：3.0.5；应用操作界面为简体中文。** 英文 README 是同一款应用的英文说明，不代表已经提供英文操作界面。基础任务管理无需注册账号，也无需配置 AI。
 
 ![TaskHarbor 工作台布局示意：四象限、计划筛选、底部录入和桌面工作流程](docs/images/overview-zh-CN.png)
 
@@ -73,9 +73,9 @@ EXE 内嵌的 WebView2 **SDK** 组件不能代替系统中的 **Runtime**。当�
 ### 下载 Windows 构建产物
 
 1. 打开 [GitHub Releases 下载页](https://github.com/Crazyer-Flove/TaskHarbor/releases)。
-2. 选择版本，推荐下载 `TaskHarbor-3.0.4-windows-x64.zip`，包含 EXE、文档和许可说明。
+2. 选择版本，推荐下载 `TaskHarbor-3.0.5-windows-x64.zip`，包含 EXE、文档和许可说明。
 3. 解压后运行 `TaskHarbor.exe`，通过屏幕右上方把手、托盘或快捷键打开工作区。
-4. 也可直接下载 [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.4/TaskHarbor.exe)，并保留同一 Release 提供的 WebView2 许可与第三方说明。
+4. 也可直接下载 [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.5/TaskHarbor.exe)，并保留同一 Release 提供的 WebView2 许可与第三方说明。
 5. 如需校验文件完整性，可对照 Release 中的 `SHA256SUMS.txt`。
 
 Release 附件提供公开下载，并附带源码压缩包和版本清单。[Windows CI 产物](https://github.com/Crazyer-Flove/TaskHarbor/actions/workflows/ci.yml)继续用于开发构建；CI 工作流自身不自动发布 Release。
@@ -83,6 +83,8 @@ Release 附件提供公开下载，并附带源码压缩包和版本清单。[Wi
 从旧版 DeskTodo 升级时，首次正常启动前先退出旧版，避免同时修改旧版自定义路径中的任务文件。
 
 ## 创建第一条任务
+
+新任务默认归入本日。展开“已完成”可按实际完成日期筛选，也可选择今天或全部日期。完成日期使用本地时间。
 
 1. 通过屏幕边缘把手或托盘打开工作台。
 2. 在底部输入明确的行动，例如“准备季度复盘”。
@@ -225,8 +227,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1
 | --- | --- |
 | `TaskHarbor.exe` | 内嵌 UI 与 SDK 组件的 Windows x64 程序 |
 | `release.json` | 版本、平台、体积、SDK 版本和 EXE 的 SHA-256 |
-| `TaskHarbor-3.0.4-windows-x64.zip` | EXE、清单、文档与许可 |
-| `TaskHarbor-3.0.4-source.zip` | 白名单内的源码、文档、资源和 GitHub 模板 |
+| `TaskHarbor-3.0.5-windows-x64.zip` | EXE、清单、文档与许可 |
+| `TaskHarbor-3.0.5-source.zip` | 白名单内的源码、文档、资源和 GitHub 模板 |
 | `SHA256SUMS.txt` | EXE 与两个 ZIP 的校验值 |
 
 源码包排除个人任务、配置、已恢复的依赖和运行缓存。源码 ZIP 可在本地生成；当前 CI Artifact 上传 Windows ZIP 与校验值。

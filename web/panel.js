@@ -12,6 +12,8 @@
     tasks: [],
     cfg: {},
     scope: "day",
+    completedDate: M.day(new Date()),
+    periodChosen: false,
     query: "",
     list: false,
     bulk: false,
@@ -149,7 +151,7 @@
       return {
         tasks: JSON.stringify(previewTasks),
         cfg: JSON.stringify(previewCfg),
-        version: "3.0.4 preview",
+        version: "3.0.5 preview",
         dataPath: "浏览器演示数据（与桌面数据隔离）",
         demo: true,
         hotkey: false,
@@ -377,8 +379,10 @@
       open = list.filter(function (t) {
         return !t.done;
       }),
-      done = list.filter(function (t) {
-        return t.done;
+      done = S.tasks.filter(function (t) {
+        return !t.deletedAt && t.done &&
+          (!S.completedDate || M.completedDay(t) === S.completedDate) &&
+          (!S.query || t.title.toLowerCase().includes(S.query));
       });
     open.sort(function (a, b) {
       return (
@@ -456,7 +460,8 @@
     $("matrix").hidden = standardMode;
     $("viewToggle").hidden = standardMode;
     $("newQuadrant").closest("label").hidden = standardMode;
-    $("completedSummary").textContent = "已完成 " + done.length;
+    $("completedDate").value = S.completedDate;
+    $("completedSummary").textContent = (S.completedDate ? "该日已完成 " : "全部已完成 ") + done.length;
     $("completedList").innerHTML =
       done
         .sort(function (a, b) {
@@ -716,7 +721,7 @@
     e.preventDefault();
     if (S.saving) return;
     var title = $("newTitle").value.trim(),
-      period = S.cfg.newPeriod || "day",
+      period = S.periodChosen ? S.cfg.newPeriod || "day" : "day",
       t = {
         id: M.uid(),
         title: title,
@@ -753,13 +758,30 @@
         });
       }
       $("newTitle").focus();
+      S.periodChosen = false;
+      S.cfg.newPeriod = "day";
+      persistCfg().catch(function (err) { toast(err.message); });
+      render();
       interaction();
     }
   }
   $("captureForm").onsubmit = addTask;
+  $("completedDate").onchange = function () {
+    S.completedDate = M.parse(this.value) ? this.value : "";
+    render();
+  };
+  $("completedToday").onclick = function () {
+    S.completedDate = M.day(new Date());
+    render();
+  };
+  $("completedAll").onclick = function () {
+    S.completedDate = "";
+    render();
+  };
   $("newPeriod").onclick = function (e) {
     var b = e.target.closest("[data-period]");
     if (!b) return;
+    S.periodChosen = true;
     S.cfg.newPeriod = b.dataset.period;
     persistCfg().catch(function (err) {
       toast(err.message);
@@ -1150,7 +1172,7 @@
     $("settingCustomPrompt").checked = !!c.customPrompt;
     $("settingPrompt").value = c.prompt || "";
     $("dataPath").textContent = c.dataPath || "";
-    $("version").textContent = "TaskHarbor " + (c.version || "3.0.4");
+    $("version").textContent = "TaskHarbor " + (c.version || "3.0.5");
     $("hotkeyStatus").textContent = c.hotkey
       ? "全局快捷键 Ctrl + Shift + T"
       : "全局快捷键 Ctrl + Shift + T 暂不可用，可从托盘打开";
@@ -1591,9 +1613,8 @@
         : "day";
       S.cfg.taskMode = S.cfg.taskMode === "standard" ? "standard" : "quadrant";
       S.list = !!S.cfg.listView;
-      S.cfg.newPeriod = M.periods.includes(S.cfg.newPeriod)
-        ? S.cfg.newPeriod
-        : "day";
+      S.cfg.newPeriod = "day";
+      S.periodChosen = false;
       $("newQuadrant").value = M.quadrants.includes(S.cfg.newQuadrant)
         ? S.cfg.newQuadrant
         : "q2";

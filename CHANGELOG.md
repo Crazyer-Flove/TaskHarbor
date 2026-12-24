@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.5
+
+- Filter completed tasks by their actual local completion date, with shortcuts for today and all dates.
+- Default new tasks to the current day unless a planning period is explicitly selected. Reset the capture period after a successful addition.
+
 ## 3.0.4 — 2026-12-18
 
 - Added a persistent setting to choose between the four-quadrant board and a unified standard todo list.

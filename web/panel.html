@@ -93,6 +93,11 @@
         <div id="regularList" class="regular-list" aria-label="普通待办清单" hidden></div>
         <details id="completed" class="completed">
           <summary id="completedSummary">已完成 0</summary>
+          <div class="completed-filters">
+            <label>完成日期 <input type="date" id="completedDate" /></label>
+            <button id="completedToday" type="button">今天</button>
+            <button id="completedAll" type="button">全部日期</button>
+          </div>
           <div id="completedList"></div>
         </details>
       </main>
