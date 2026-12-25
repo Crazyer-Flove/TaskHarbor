@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.6
+
+- Export the selected day's completed tasks as a PNG image from the completed section.
+- Include the completion date, task count and task titles in the image.
+
 ## 3.0.5
 
 - Filter completed tasks by their actual local completion date, with shortcuts for today and all dates.

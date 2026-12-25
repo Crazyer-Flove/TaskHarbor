@@ -10,7 +10,7 @@
 
 TaskHarbor brings an Eisenhower matrix, day/week/month planning and quick desktop capture into one personal workspace. Keep important work visible, collect small tasks without losing context, and give a task a deadline only when it actually has one.
 
-**Current version: 3.0.5. The application interface is Simplified Chinese.** This English README documents the same application; an English interface is not currently implemented. Core task management works locally without an account or AI configuration.
+**Current version: 3.0.6. The application interface is Simplified Chinese.** This English README documents the same application; an English interface is not currently implemented. Core task management works locally without an account or AI configuration.
 
 ![TaskHarbor workbench illustration with four priority quadrants, planning filters and quick entry](docs/images/overview-en.png)
 
@@ -73,9 +73,9 @@ The embedded WebView2 **SDK** wrappers do not replace the installed **Runtime**.
 ### Download a Windows build
 
 1. Open [GitHub Releases](https://github.com/Crazyer-Flove/TaskHarbor/releases).
-2. Choose the version you want. The recommended download is `TaskHarbor-3.0.5-windows-x64.zip`, which includes the executable, documentation and license notices.
+2. Choose the version you want. The recommended download is `TaskHarbor-3.0.6-windows-x64.zip`, which includes the executable, documentation and license notices.
 3. Extract the ZIP and run `TaskHarbor.exe`. Use the top-right edge handle, tray or registered capture shortcut to open the panel.
-4. Alternatively, download the standalone [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.5/TaskHarbor.exe) and keep the accompanying WebView2 license and third-party notices from the same Release.
+4. Alternatively, download the standalone [TaskHarbor.exe](https://github.com/Crazyer-Flove/TaskHarbor/releases/download/v3.0.6/TaskHarbor.exe) and keep the accompanying WebView2 license and third-party notices from the same Release.
 5. Check file integrity against the Release's `SHA256SUMS.txt` if needed.
 
 Release assets are public downloads. Source archives and a version manifest are also attached. [Windows CI artifacts](https://github.com/Crazyer-Flove/TaskHarbor/actions/workflows/ci.yml) remain available for development builds; the CI workflow itself does not publish Releases automatically.
@@ -83,6 +83,8 @@ Release assets are public downloads. Source archives and a version manifest are 
 Exit the previous DeskTodo application before the first normal launch so both applications do not write to a shared legacy task path.
 
 ## Your first task
+
+In the completed section, select a date and choose **导出当日图片** to save the matching completed tasks as a PNG image.
 
 New tasks default to today's plan. Select a week or month explicitly for a longer plan. Expand the completed section to filter by actual local completion date, or choose today or all dates.
 
@@ -225,8 +227,8 @@ For a build only, double-click `Build.cmd`. The first restore downloads pinned *
 | --- | --- |
 | `TaskHarbor.exe` | Windows x64 app with embedded UI and SDK wrappers |
 | `release.json` | Version, platform, size, SDK version and executable SHA-256 |
-| `TaskHarbor-3.0.5-windows-x64.zip` | Executable, manifest, documentation and notices |
-| `TaskHarbor-3.0.5-source.zip` | Allowlisted source, documentation, assets and GitHub templates |
+| `TaskHarbor-3.0.6-windows-x64.zip` | Executable, manifest, documentation and notices |
+| `TaskHarbor-3.0.6-source.zip` | Allowlisted source, documentation, assets and GitHub templates |
 | `SHA256SUMS.txt` | Checksums for the executable and both ZIPs |
 
 The source archive excludes personal data, configuration, restored dependencies and runtime profiles. The source ZIP is generated locally; current CI uploads the Windows ZIP and checksums.

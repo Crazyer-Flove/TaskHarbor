@@ -151,7 +151,7 @@
       return {
         tasks: JSON.stringify(previewTasks),
         cfg: JSON.stringify(previewCfg),
-        version: "3.0.5 preview",
+        version: "3.0.6 preview",
         dataPath: "浏览器演示数据（与桌面数据隔离）",
         demo: true,
         hotkey: false,
@@ -461,6 +461,7 @@
     $("viewToggle").hidden = standardMode;
     $("newQuadrant").closest("label").hidden = standardMode;
     $("completedDate").value = S.completedDate;
+    $("exportDayImage").disabled = !S.completedDate || !done.length;
     $("completedSummary").textContent = (S.completedDate ? "该日已完成 " : "全部已完成 ") + done.length;
     $("completedList").innerHTML =
       done
@@ -777,6 +778,59 @@
   $("completedAll").onclick = function () {
     S.completedDate = "";
     render();
+  };
+  $("exportDayImage").onclick = async function () {
+    var date = S.completedDate;
+    var tasks = S.tasks.filter(function (t) {
+      return !t.deletedAt && t.done && M.completedDay(t) === date &&
+        (!S.query || t.title.toLowerCase().includes(S.query));
+    }).sort(function (a, b) { return String(a.doneAt).localeCompare(String(b.doneAt)); });
+    if (!date || !tasks.length) return;
+    var button = this;
+    button.disabled = true;
+    try {
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      var font = '"Microsoft YaHei", "Segoe UI", sans-serif';
+      ctx.font = "28px " + font;
+      var rows = tasks.map(function (t) {
+        var lines = [], line = "";
+        Array.from(t.title.replace(/\s+/g, " ")).forEach(function (ch) {
+          if (line && ctx.measureText(line + ch).width > 850) {
+            lines.push(line); line = "";
+          }
+          line += ch;
+        });
+        if (line) lines.push(line);
+        return lines;
+      });
+      var height = 220 + rows.reduce(function (n, lines) { return n + 36 + lines.length * 40; }, 0) + 50;
+      if (height > 15000) throw new Error("当日任务过多，图片高度超过导出上限");
+      canvas.width = 1000; canvas.height = height;
+      ctx.fillStyle = "#f3f5ef"; ctx.fillRect(0, 0, 1000, height);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(24, 24, 952, height - 48);
+      ctx.fillStyle = "#526b4f"; ctx.fillRect(48, 48, 6, 112);
+      ctx.font = "bold 42px " + font; ctx.fillStyle = "#263428";
+      ctx.fillText("每日完成记录", 76, 94);
+      ctx.font = "24px " + font; ctx.fillStyle = "#526b4f";
+      ctx.fillText(date + "  ·  完成 " + tasks.length + " 项", 76, 143);
+      var y = 200;
+      rows.forEach(function (lines) {
+        ctx.fillStyle = "#e7ece2"; ctx.fillRect(56, y, 888, 1);
+        y += 36;
+        ctx.fillStyle = "#526b4f"; ctx.font = "bold 28px " + font;
+        ctx.fillText("✓", 60, y);
+        ctx.fillStyle = "#263428"; ctx.font = "28px " + font;
+        lines.forEach(function (line, i) { ctx.fillText(line, 100, y + i * 40); });
+        y += lines.length * 40;
+      });
+      var result = await call("exportDayImage", {
+        date: date, png: canvas.toDataURL("image/png").split(",")[1]
+      }, 60000);
+      if (result.err) throw new Error(result.err);
+      if (result.path) toast("每日完成图片已导出");
+    } catch (e) { toast(e.message || "图片导出失败"); }
+    finally { render(); }
   };
   $("newPeriod").onclick = function (e) {
     var b = e.target.closest("[data-period]");
@@ -1172,7 +1226,7 @@
     $("settingCustomPrompt").checked = !!c.customPrompt;
     $("settingPrompt").value = c.prompt || "";
     $("dataPath").textContent = c.dataPath || "";
-    $("version").textContent = "TaskHarbor " + (c.version || "3.0.5");
+    $("version").textContent = "TaskHarbor " + (c.version || "3.0.6");
     $("hotkeyStatus").textContent = c.hotkey
       ? "全局快捷键 Ctrl + Shift + T"
       : "全局快捷键 Ctrl + Shift + T 暂不可用，可从托盘打开";

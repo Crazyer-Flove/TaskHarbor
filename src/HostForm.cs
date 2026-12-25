@@ -703,6 +703,37 @@ namespace TaskHarbor
                     }
                     break;
 
+                case "exportDayImage":
+                    {
+                        string date = MS(m, "date");
+                        string encoded = MS(m, "png");
+                        DateTime parsed;
+                        if (!DateTime.TryParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                            System.Globalization.DateTimeStyles.None, out parsed) || encoded.Length > 28000000)
+                            throw new ArgumentException("图片数据或日期无效");
+                        byte[] bytes = Convert.FromBase64String(encoded);
+                        if (bytes.Length < 8 || bytes[0] != 137 || bytes[1] != 80 || bytes[2] != 78 || bytes[3] != 71)
+                            throw new ArgumentException("图片格式无效");
+                        _suppressHide = true;
+                        try
+                        {
+                            using (SaveFileDialog d = new SaveFileDialog())
+                            {
+                                d.Filter = "PNG 图片 (*.png)|*.png";
+                                d.DefaultExt = "png";
+                                d.FileName = "TaskHarbor-" + date + ".png";
+                                if (d.ShowDialog(this) == DialogResult.OK)
+                                {
+                                    File.WriteAllBytes(d.FileName, bytes);
+                                    Reply(id, "\"path\":" + Q(d.FileName));
+                                }
+                                else Reply(id, "\"path\":\"\"");
+                            }
+                        }
+                        finally { _suppressHide = false; }
+                    }
+                    break;
+
                 case "exportBackup":
                     {
                         _suppressHide = true;
